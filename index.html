@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Đơn cần xem</title>
+<style>
+:root{--nen:#f4f1ea;--the:#fff;--chu:#1f2a24;--nhat:#5f6962;--vien:#ddd7ca;--xanh:#2f7d4f;--xn:#e5f2ea;--do:#b83227;--dn:#fbe9e6;--vang:#7a5312;--vn:#fdf3dc}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:16px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding-bottom:110px}
+header{position:sticky;top:0;z-index:5;background:var(--chu);color:#fff;padding:12px 16px}
+h1{font-size:18px;margin:0}.dem{font-size:14px;opacity:.85}.thanh{height:5px;background:#ffffff33;border-radius:5px;margin-top:8px}.thanh i{display:block;height:5px;background:#7fd09c;border-radius:5px;width:0;transition:width .2s}
+main{max-width:620px;margin:0 auto;padding:12px}
+.mau{background:var(--vn);color:var(--vang);border-radius:10px;padding:8px 12px;font-size:14px;margin-bottom:12px}
+.nhom{border:2px solid var(--vien);border-radius:16px;padding:10px;margin-bottom:14px;background:#ece7db}
+.nhom h2{font-size:17px;margin:2px 4px 2px}.nhom p{margin:0 4px 8px;font-size:14px;color:var(--nhat)}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.nhom .the:last-child{margin-bottom:0}.the.xong{border-color:var(--xanh);box-shadow:inset 5px 0 0 var(--xanh)}
+.dau{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.dau b{font-size:19px}.dau span{font-weight:600}
+.nh{color:var(--nhat);font-size:14px}.hang{margin:2px 0 8px}
+.so{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.hoi{font-weight:600;margin:10px 0 6px}
+button{font:inherit;cursor:pointer}
+.n{border:2px solid var(--vien);background:#fff;color:var(--chu);border-radius:12px;padding:10px 8px;min-height:52px;font-weight:600;width:100%;text-align:center}
+.n small{display:block;font-weight:400;font-size:13px;color:var(--nhat)}.n strong{font-size:19px}
+.n.bat{background:var(--xanh);border-color:var(--xanh);color:#fff}.n.bat small{color:#fff}
+.n.bat.do{background:var(--do);border-color:var(--do)}
+.phu{display:flex;gap:8px;margin-top:8px}.phu .n{min-height:44px;padding:7px;font-weight:500;font-size:15px}
+.o{display:none;margin-top:8px}.o.hien{display:block}.o input{font:inherit;width:100%;padding:11px;border:2px solid var(--vien);border-radius:10px}.o input.thieu{border-color:var(--do);background:var(--dn)}
+.ca{background:var(--xanh);color:#fff;border:0;border-radius:12px;width:100%;min-height:52px;font-weight:700;margin-bottom:10px;padding:8px}
+details{font-size:14px;color:var(--nhat);margin-top:8px}summary{cursor:pointer;padding:4px 0}pre{white-space:pre-wrap;font:inherit;background:#f8f6f1;border-radius:8px;padding:8px;margin:4px 0}
+footer{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--vien);padding:10px 14px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px #0001}
+footer div{max-width:620px;margin:0 auto}.gui{background:var(--xanh);color:#fff;border:0;border-radius:12px;width:100%;min-height:52px;font-weight:700;font-size:17px}.gui:disabled{background:#8a9190}
+#bao{font-size:14px;color:var(--xanh);font-weight:600;text-align:center;margin:0 auto 6px}#bao:empty{display:none}
+#kq{display:none;width:100%;height:90px;font:13px/1.4 ui-monospace,Menlo,monospace;margin-top:8px;border:1px solid var(--vien);border-radius:8px;padding:8px}
+</style></head><body>
+<header><h1 id="ten"></h1><div class="dem" id="dem"></div><div class="thanh"><i id="tt"></i></div></header>
+<main id="ds"></main>
+<footer><div id="bao" role="status"></div><div><button class="gui" id="gui"></button><textarea id="kq" readonly aria-label="Kết quả"></textarea></div></footer>
+<script>
+(async()=>{const G=i=>document.getElementById(i),B=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+const hong=c=>{G('ten').textContent='Chưa mở được trang';G('ds').textContent=c;document.querySelector('footer').style.display='none'};
+let D;const H=location.hash.match(/^#([0-9a-f]{10})([0-9a-f]{64})/);
+if(!H)return hong('Đường dẫn bị thiếu. Bấm lại đường dẫn trong nhóm, hoặc trả lời bằng tin nhắn như trước cũng được.');
+try{const r=await fetch('d/'+H[1]+'.json',{cache:'no-store'});if(r.status===404)return hong('Trang này đã cũ và được gỡ. Mở đường dẫn mới nhất trong nhóm nhé.');
+ const o=await r.json(),k=await crypto.subtle.importKey('raw',Uint8Array.from(H[2].match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
+ D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:B(o.iv)},k,B(o.d))))}
+catch(e){return hong('Mạng chập chờn hoặc đường dẫn bị cắt. Đóng rồi bấm lại đường dẫn trong nhóm giúp Tấm.')}
+const K='ctv:'+D.ma_trang;
+let C={};try{C=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const y=n=>Number(n).toLocaleString('en-US').replace(/,/g,'.')+'¥';
+const E=(t,c,x,k=[])=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;k.forEach(z=>z&&e.append(z));return e};
+const V={};
+const nut=(chinh,phu,lam,cls='')=>{const b=E('button','n '+cls,null,[phu?E('small','',phu):null,E(phu?'strong':'span','',chinh)]);b.type='button';b.onclick=lam;return b};
+const dat=(m,k,v)=>{const c=C[m]=C[m]||{};c[k]=c[k]===v?undefined:v;if(k!=='sau')c.sau=undefined;else if(c.sau){C[m]={sau:1}}ve()};
+// đủ: thẻ đã trả lời hết phần cần trả lời
+const can=t=>t.kieu==='cach'?['cach']:[...(t.tien_tin||t.khac?['tien']:[]),...(t.kh?['kh']:[])];
+const thieuO=(t,c)=>(c.tien==='khac'&&!(+String(c.so||'').replace(/\D/g,'')>=100))||(c.kh==='khac'&&!(c.ten||'').trim())||((c.tien==='sai'||c.cach==='sai')&&!(c.loi||'').trim());
+const du=t=>{const c=C[t.ma]||{};return !c.sau&&(c.tien==='sai'?!!(c.loi||'').trim():can(t).every(k=>c[k])&&!thieuO(t,c))};
+const lenh=t=>{const c=C[t.ma];if(t.kieu==='cach')return c.cach==='ok'?'ok '+t.ma:'sai '+t.ma+' '+c.loi.trim().replace(/\s+/g,' ');
+ const tong=c.tien==='tin'?t.tien_tin:c.tien==='bang'?t.bang:c.tien==='khac'?+String(c.so).replace(/\D/g,''):0;
+ if(c.tien==='sai')return 'sai '+t.ma+' '+c.loi.trim().replace(/\s+/g,' ');
+ if(c.kh==='khac'){const x=c.ten.trim().replace(/\s+/g,' '),m=x.match(/CUZN\d+/i);return 'ok '+t.ma+(tong?' '+tong:'')+(m?' '+m[0].toUpperCase():' khách: '+x.replace(/[|]/g,' '))}
+ return 'ok '+t.ma+(tong?' '+tong:'')+(c.kh==='ok'&&t.kh.ma?' '+t.kh.ma:'')};
+function o(t,k,goi,so){const i=E('input');i.placeholder=goi;i.setAttribute('aria-label',goi);if(so)i.inputMode='numeric';i.value=(C[t.ma]||{})[k]||'';i.oninput=()=>{(C[t.ma]=C[t.ma]||{})[k]=i.value;ve(1)};return E('div','o',null,[i])}
+function the(t){const e=E('section','the'),v=V[t.ma]={e,n:{},o:{}};
+ if(t.kieu==='cach'){e.append(E('div','dau',null,[E('b','','Cách làm mới'),t.nhom?E('span','nh',t.nhom):null]),E('div','hoi',t.hoi.replace(/[.?\s]+$/,'')+'?'),E('div','nh',(t.vd?'Ví dụ: '+t.vd+'. ':'')+'Đồng ý thì các đơn sau Tấm tự làm vậy.'));
+  const s=E('div','so',null,[v.n['cach|ok']=nut('Đúng, làm vậy','',()=>dat(t.ma,'cach','ok')),v.n['cach|sai']=nut('Chưa đúng','',()=>dat(t.ma,'cach','sai'),'do')]);e.append(s,v.o['cach|sai']=o(t,'loi','Đúng ra phải làm thế nào?'))}
+ else{e.append(E('div','dau',null,[E('b','',t.don||'Đơn không mã'),E('span','',t.khach),t.nhom?E('span','nh',t.nhom):null]),E('div','hang',t.hang+(t.nhan?' · nhận: '+t.nhan:'')));
+  if(t.tien_tin){e.append(E('div','hoi','Lên đơn theo giá nào?'),E('div','so',null,[v.n['tien|tin']=nut(y(t.tien_tin),'Giá trong tin',()=>dat(t.ma,'tien','tin')),v.n['tien|bang']=nut(y(t.bang),'Theo bảng giá',()=>dat(t.ma,'tien','bang'))]));
+   e.append(v.o['tien|khac']=o(t,'so','Tổng tiền đúng (¥)',1))}
+  if(t.khac)e.append(E('div','hoi',t.khac),v.n['tien|bang']=nut(y(t.bang),'Lên đơn theo Tấm tính',()=>dat(t.ma,'tien','bang')),v.o['tien|khac']=o(t,'so','Tổng tiền đúng (¥)',1));
+  if(t.kh)e.append(E('div','hoi',t.kh.moi?'Sapo chưa có khách «'+t.kh.ten+'». Khách này là:':'Có phải khách cũ này không?'),E('div','so',null,[v.n['kh|ok']=t.kh.moi?nut('Khách mới','Tạo giúp',()=>dat(t.ma,'kh','ok')):nut('Đúng khách này',t.kh.ten,()=>dat(t.ma,'kh','ok')),v.n['kh|khac']=nut(t.kh.moi?'Khách cũ':'Khách khác',t.kh.moi?'Ghi tên trên Sapo':'',()=>dat(t.ma,'kh','khac'))]),v.o['kh|khac']=o(t,'ten','Tên trên Sapo hoặc mã CUZN…'));
+  const p=E('div','phu',null,[t.tien_tin||t.khac?(v.n['tien|khac']=nut('Số khác','',()=>dat(t.ma,'tien','khac'))):null,(v.n['tien|sai']=nut('Đơn sai','',()=>dat(t.ma,'tien','sai'),'do')),(v.n['sau|1']=nut('Để sau','',()=>dat(t.ma,'sau',1)))]);
+  e.append(p,v.o['tien|sai']=o(t,'loi','Sai chỗ nào, sửa thế nào?'));
+  e.append(E('details','',null,[E('summary','','Xem tin và cách tính'),E('pre','',t.tin),E('pre','',t.dong.map(d=>!d[3]?d[0]+': '+y(d[2]*d[1]):d[0]+' '+d[1]+'kg × '+y(d[2])+' = '+y(d[1]*d[2])).join('\n')+'\nTổng theo bảng: '+y(t.bang))]))}
+ return e}
+function ve(){let n=0,sau=0,loi=0;D.the.forEach(t=>{const c=C[t.ma]||{},v=V[t.ma];for(const k in v.n){const [a,b]=k.split('|'),on=String(c[a])===b;v.n[k].classList.toggle('bat',on);v.n[k].setAttribute('aria-pressed',on)}
+  for(const k in v.o){const [a,b]=k.split('|'),h=c[a]===b;v.o[k].classList.toggle('hien',h);const i=v.o[k].firstChild,g=i.getAttribute('aria-label').startsWith('Tổng')?!(+i.value.replace(/\D/g,'')>=100):!i.value.trim();i.classList.toggle('thieu',h&&g)}
+  const d=du(t);v.e.classList.toggle('xong',d);n+=d;sau+=!!c.sau;loi+=!d&&!c.sau&&Object.keys(c).some(k=>c[k])});
+ G('dem').textContent='Đã xem '+n+'/'+D.the.length+(sau?' · để sau '+sau:'');G('tt').style.width=100*n/(D.the.length||1)+'%';
+ const g=G('gui');g.disabled=!n||loi>0;g.textContent=loi?loi+' đơn chưa trả lời đủ':n?'Chép '+n+' câu trả lời':'Chọn ít nhất 1 đơn';G('bao').textContent='';G('kq').style.display='none';try{localStorage.setItem(K,JSON.stringify(C))}catch(e){}}
+G('ten').textContent=D.the.length+' việc cần xem · '+D.ten;
+const ds=G('ds');if(D.mau)ds.append(E('div','mau',D.mau));if(Date.now()-Date.parse(D.moc+'+09:00')>8*36e5)ds.append(E('div','mau','Trang này làm lúc '+D.luc+'. Trong nhóm có thể đã có trang mới hơn, mở trang mới nhé.'));
+const nh=new Map;D.the.forEach(t=>{const k=t.kieu==='cach'||!t.khach?t.ma:(t.nhom||'')+'|'+t.khach;nh.set(k,[...(nh.get(k)||[]),t])});
+nh.forEach((l,k)=>{const tin=l.filter(t=>t.tien_tin&&!t.kh);if(tin.length<2){l.forEach(t=>ds.append(the(t)));return}
+ const b=E('button','ca','Cả '+tin.length+' đơn: lấy giá trong tin');b.type='button';b.onclick=()=>{tin.forEach(t=>C[t.ma]={tien:'tin'});ve()};
+ ds.append(E('section','nhom',null,[E('h2','',l[0].khach+' · '+l.length+' đơn'),E('p','','Tổng theo tin '+y(tin.reduce((s,t)=>s+t.tien_tin,0))+', theo bảng '+y(tin.reduce((s,t)=>s+t.bang,0))),b,...l.map(the)]))});
+G('gui').onclick=async()=>{const x=D.the.filter(du),s=D.the.filter(t=>!du(t));const T=['KẾT QUẢ DUYỆT — '+D.ten+' ('+D.ma_trang+')',...x.map(t=>(t.don||(t.kieu==='cach'?'Cách làm':'Không mã'))+' | '+lenh(t)),...(s.length?['Để sau: '+s.map(t=>t.don||t.ma).join(', ')]:[]),'Hết: '+x.length+' câu'].join('\n');
+ const q=G('kq');q.value=T;q.style.display='block';let ok=0;try{await navigator.clipboard.writeText(T);ok=1}catch(e){q.focus();q.select();try{ok=document.execCommand('copy')}catch(z){}}
+ G('bao').textContent=ok?'✓ Đã chép. Quay lại nhóm, dán vào rồi gửi là xong.':'Máy không tự chép được. Nhấn giữ ô dưới, chọn Sao chép.'};
+ve()})();
+</script></body></html>
